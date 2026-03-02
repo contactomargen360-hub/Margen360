@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Margen360 — Control total. Beneficio real.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:   #0F2A43;
+    --navy2:  #0c2236;
+    --green:  #18B26B;
+    --green2: #13965a;
+    --lgray:  #F2F4F7;
+    --dgray:  #2B2F33;
+    --mgray:  #6B7280;
+    --rule:   #E2E6EC;
+    --white:  #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Sora', sans-serif;
+    background: var(--white);
+    color: var(--dgray);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── UTILS ── */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+  .serif { font-family: 'Source Serif 4', Georgia, serif; }
+  .label {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 18px;
+  }
+  .label::before { content: '— '; }
+
+  /* ── HEADER ── */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(15, 42, 67, 0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    padding: 16px 0;
+  }
+  header .container { display: flex; justify-content: space-between; align-items: center; }
+  .logo {
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--white);
+    letter-spacing: -0.02em;
+  }
+  .logo span { color: var(--green); }
+  .logo sub {
+    font-size: 0.55rem;
+    font-weight: 400;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    vertical-align: super;
+    margin-left: 3px;
+  }
+  .nav-cta {
+    background: var(--green);
+    color: var(--white);
+    padding: 10px 22px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border: none; cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s;
+    border-radius: 2px;
+  }
+  .nav-cta:hover { background: var(--green2); }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    padding: 120px 0 100px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 600px; height: 600px;
+    background: radial-gradient(ellipse at top right, rgba(24,178,107,0.08) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(24,178,107,0.4), transparent);
+  }
+  /* Isotipo decorativo */
+  .hero-iso {
+    position: absolute;
+    right: 8%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 260px; height: 260px;
+    opacity: 0.06;
+  }
+  .hero-iso svg { width: 100%; height: 100%; }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green);
+    border: 1px solid rgba(24,178,107,0.3);
+    padding: 7px 16px;
+    margin-bottom: 40px;
+    border-radius: 2px;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    display: block;
+  }
+  .hero h1 {
+    font-family: 'Source Serif 4', serif;
+    font-weight: 300;
+    font-size: clamp(2.6rem, 5.5vw, 4.2rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: var(--white);
+    max-width: 700px;
+    margin-bottom: 30px;
+  }
+  .hero h1 strong {
+    font-weight: 600;
+    color: var(--white);
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+  }
+  .hero-sub {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.55);
+    max-width: 520px;
+    line-height: 1.75;
+    margin-bottom: 52px;
+    font-weight: 300;
+  }
+  .hero-sub strong { color: rgba(255,255,255,0.85); font-weight: 500; }
+  .btn-primary {
+    display: inline-block;
+    background: var(--green);
+    color: var(--white);
+    padding: 18px 36px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover {
+    background: var(--green2);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(24,178,107,0.25);
+  }
+  .btn-ghost {
+    display: inline-block;
+    background: transparent;
+    color: rgba(255,255,255,0.5);
+    padding: 18px 28px;
+    font-size: 0.82rem;
+    font-weight: 400;
+    text-decoration: none;
+    transition: color 0.2s;
+    border: none; cursor: pointer;
+  }
+  .btn-ghost:hover { color: var(--white); }
+  .cta-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 72px; }
+  .cta-note {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.3);
+    display: flex; align-items: center; gap: 6px;
+    width: 100%; margin-top: -4px;
+  }
+  .cta-note::before { content: '✓'; color: var(--green); }
+
+  .hero-stats {
+    display: flex; gap: 0;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding-top: 44px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    flex: 1; min-width: 150px;
+    padding-right: 40px;
+    border-right: 1px solid rgba(255,255,255,0.07);
+    margin-right: 40px;
+  }
+  .stat:last-child { border-right: none; margin-right: 0; }
+  .stat-n {
+    font-family: 'Source Serif 4', serif;
+    font-size: 2.4rem;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 6px;
+    display: block;
+  }
+  .stat-n span { color: var(--green); font-size: 1.6rem; }
+  .stat-l { font-size: 0.78rem; color: rgba(255,255,255,0.35); letter-spacing: 0.04em; }
+
+  /* ── TRUST STRIP ── */
+  .trust {
+    background: var(--lgray);
+    border-bottom: 1px solid var(--rule);
+    padding: 18px 0;
+  }
+  .trust .container {
+    display: flex; gap: 48px; flex-wrap: wrap;
+    align-items: center; justify-content: center;
+  }
+  .trust-item {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mgray);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .trust-item::before {
+    content: '●';
+    color: var(--green);
+    font-size: 0.4rem;
+  }
+
+  /* ── SECTIONS BASE ── */
+  section { padding: 104px 0; }
+  section.alt { background: var(--lgray); }
+  section.dark { background: var(--navy); }
+
+  .section-header { max-width: 600px; margin-bottom: 64px; }
+  .section-header.center { max-width: 640px; margin: 0 auto 64px; text-align: center; }
+  .section-header.center .label::before { content: ''; }
+
+  h2 {
+    font-family: 'Source Serif 4', serif;
+    font-weight: 400;
+    font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--navy);
+    margin-bottom: 18px;
+  }
+  h2 strong { font-weight: 600; }
+  h2 em { font-style: italic; color: var(--green); }
+  .dark h2 { color: var(--white); }
+  .section-desc {
+    font-size: 1rem;
+    color: var(--mgray);
+    line-height: 1.75;
+    max-width: 520px;
+    font-weight: 300;
+  }
+  .dark .section-desc { color: rgba(255,255,255,0.45); }
+
+  /* ── PROBLEMA ── */
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+  .prob-card {
+    background: var(--white);
+    padding: 40px 36px;
+    position: relative;
+    transition: background 0.2s;
+  }
+  .prob-card:hover { background: #fafbff; }
+  .prob-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--navy);
+    transition: height 0.3s;
+  }
+  .prob-card:hover::before { height: 100%; }
+  .prob-num {
+    font-family: 'Source Serif 4', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: rgba(15,42,67,0.07);
+    line-height: 1;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .prob-card h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  .prob-card p { font-size: 0.875rem; color: var(--mgray); line-height: 1.7; font-weight: 300; }
+
+  /* ── SOLUCIÓN ── */
+  .solution-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+  @media (max-width: 768px) { .solution-cols { grid-template-columns: 1fr; gap: 40px; } }
+  .solution-right {}
+  .diff-list { list-style: none; margin-top: 32px; }
+  .diff-list li {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.9rem;
+    color: var(--dgray);
+    display: flex; gap: 14px; align-items: flex-start;
+    font-weight: 300; line-height: 1.6;
+  }
+  .diff-list li:last-child { border-bottom: none; }
+  .diff-list li::before {
+    content: '→';
+    color: var(--green);
+    font-weight: 600;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .tag-inline {
+    display: inline-block;
+    background: rgba(24,178,107,0.1);
+    color: var(--green);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+    margin-bottom: 24px;
+  }
+  .solution-quote {
+    margin-top: 44px;
+    padding: 32px 36px;
+    background: var(--navy);
+    border-left: 4px solid var(--green);
+    border-radius: 0 2px 2px 0;
+  }
+  .solution-quote p {
+    font-family: 'Source Serif 4', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+  .solution-quote cite {
+    display: block;
+    margin-top: 14px;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.3);
+    font-style: normal;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ── PILARES ── */
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  .pillar {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    padding: 40px 32px;
+    position: relative;
+    transition: border-color 0.25s, box-shadow 0.25s, transform 0.2s;
+  }
+  .pillar:hover {
+    border-color: var(--green);
+    box-shadow: 0 0 0 1px var(--green), 6px 6px 0 rgba(24,178,107,0.1);
+    transform: translateY(-2px);
+  }
+  .pillar-n {
+    font-family: 'Source Serif 4', serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: rgba(15,42,67,0.06);
+    line-height: 1;
+    position: absolute;
+    top: 24px; right: 28px;
+  }
+  .pillar-icon {
+    width: 40px; height: 40px;
+    background: rgba(24,178,107,0.1);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+  }
+  .pillar h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  .pillar p { font-size: 0.875rem; color: var(--mgray); line-height: 1.7; font-weight: 300; }
+
+  /* ── HOW IT WORKS ── */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 1px solid rgba(255,255,255,0.08);
+    margin-top: 64px;
+  }
+  @media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 540px) { .steps { grid-template-columns: 1fr; } }
+  .step {
+    padding: 44px 32px;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    position: relative;
+  }
+  .step:last-child { border-right: none; }
+  .step-day {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 24px;
+    display: block;
+  }
+  .step-num {
+    font-family: 'Source Serif 4', serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.06);
+    line-height: 1;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .step h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  .step p { font-size: 0.84rem; color: rgba(255,255,255,0.4); line-height: 1.7; font-weight: 300; }
+
+  /* ── RESULTADOS ── */
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 64px;
+  }
+  .result-card {
+    border-top: 3px solid var(--green);
+    background: var(--white);
+    padding: 36px 28px;
+    transition: box-shadow 0.2s;
+  }
+  .result-card:hover { box-shadow: 0 8px 32px rgba(15,42,67,0.08); }
+  .result-icon { font-size: 1.5rem; margin-bottom: 18px; display: block; }
+  .result-card h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+  .result-card p { font-size: 0.875rem; color: var(--mgray); line-height: 1.7; font-weight: 300; }
+
+  /* ── TESTIMONIALS ── */
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-top: 64px;
+  }
+  .testi {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    padding: 40px 32px;
+    position: relative;
+  }
+  .testi-quote {
+    font-family: 'Source Serif 4', serif;
+    font-size: 3.5rem;
+    color: rgba(24,178,107,0.15);
+    line-height: 1;
+    position: absolute;
+    top: 20px; left: 28px;
+    font-weight: 300;
+  }
+  .testi p {
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.98rem;
+    line-height: 1.75;
+    color: var(--dgray);
+    margin-bottom: 28px;
+    padding-top: 24px;
+    font-weight: 300;
+    font-style: italic;
+  }
+  .testi-who { display: flex; align-items: center; gap: 14px; }
+  .testi-av {
+    width: 42px; height: 42px;
+    background: var(--lgray);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--navy);
+    flex-shrink: 0;
+  }
+  .testi-name { font-size: 0.88rem; font-weight: 600; color: var(--navy); }
+  .testi-role { font-size: 0.76rem; color: var(--mgray); }
+
+  /* ── PARA QUIÉN ── */
+  .forwhom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--rule);
+    margin-top: 64px;
+  }
+  @media (max-width: 640px) { .forwhom { grid-template-columns: 1fr; } }
+  .forwhom-col {
+    background: var(--white);
+    padding: 52px 44px;
+  }
+  .forwhom-col.no { background: #fafafa; }
+  .forwhom-head {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .forwhom-col:not(.no) .forwhom-head { color: var(--green); }
+  .forwhom-col.no .forwhom-head { color: var(--mgray); }
+  .forwhom-list { list-style: none; }
+  .forwhom-list li {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--lgray);
+    font-size: 0.9rem;
+    display: flex; align-items: flex-start; gap: 12px;
+    line-height: 1.55;
+    font-weight: 300;
+    color: var(--dgray);
+  }
+  .forwhom-list li:last-child { border-bottom: none; }
+  .forwhom-col:not(.no) .forwhom-list li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+  .forwhom-col.no .forwhom-list li::before { content: '×'; color: #D1D5DB; font-weight: 700; flex-shrink: 0; }
+
+  /* ── CTA FINAL ── */
+  .cta-section {
+    background: var(--navy);
+    padding: 120px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 700px; height: 700px;
+    background: radial-gradient(ellipse, rgba(24,178,107,0.06) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .cta-section .label { display: block; text-align: center; color: rgba(255,255,255,0.35); }
+  .cta-section .label::before { content: ''; }
+  .cta-section h2 {
+    color: var(--white);
+    max-width: 640px;
+    margin: 0 auto 20px;
+  }
+  .cta-section .section-desc {
+    max-width: 460px;
+    margin: 0 auto 52px;
+    color: rgba(255,255,255,0.4);
+  }
+  .btn-white {
+    display: inline-block;
+    background: var(--white);
+    color: var(--navy);
+    padding: 20px 44px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: transform 0.15s, box-shadow 0.2s;
+    border: none; cursor: pointer;
+  }
+  .btn-white:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.3);
+  }
+  .cta-micro {
+    margin-top: 20px;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.25);
+  }
+
+  /* ── FAQ ── */
+  .faq-wrap { max-width: 720px; margin: 64px auto 0; }
+  .faq-item {
+    border-bottom: 1px solid var(--rule);
+  }
+  .faq-q {
+    width: 100%;
+    background: none; border: none;
+    padding: 26px 0;
+    font-family: 'Sora', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--navy);
+    cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 20px; text-align: left;
+    transition: color 0.2s;
+  }
+  .faq-q:hover { color: var(--green); }
+  .faq-toggle {
+    font-size: 1.4rem;
+    color: var(--green);
+    transition: transform 0.25s;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+  .faq-item.open .faq-toggle { transform: rotate(45deg); }
+  .faq-a {
+    display: none;
+    padding: 0 0 26px;
+    font-size: 0.9rem;
+    color: var(--mgray);
+    line-height: 1.8;
+    max-width: 620px;
+    font-weight: 300;
+  }
+  .faq-item.open .faq-a { display: block; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #080f17;
+    color: rgba(255,255,255,0.3);
+    padding: 44px 0;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  footer .container {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px;
+  }
+  .footer-logo { font-weight: 700; font-size: 1rem; color: rgba(255,255,255,0.7); }
+  .footer-logo span { color: var(--green); }
+  .footer-tagline { font-size: 0.78rem; font-style: italic; color: rgba(255,255,255,0.2); }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .fade-up.vis { opacity: 1; transform: translateY(0); }
+  .fade-up.d1 { transition-delay: 0.1s; }
+  .fade-up.d2 { transition-delay: 0.2s; }
+  .fade-up.d3 { transition-delay: 0.3s; }
+  .fade-up.d4 { transition-delay: 0.4s; }
+
+  @media (max-width: 768px) {
+    section { padding: 80px 0; }
+    .hero { padding: 88px 0 72px; }
+    .cta-section { padding: 88px 0; }
+    .hero-iso { display: none; }
+    .hero-stats { gap: 32px; padding-top: 36px; margin-top: 0; }
+    .stat { padding-right: 0; border-right: none; margin-right: 0; }
+    .steps { border: none; gap: 2px; background: rgba(255,255,255,0.05); }
+    .step { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .step:last-child { border-bottom: none; }
+    .forwhom-col { padding: 36px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="container">
+    <div class="logo">Margen<span>360</span><sub>®</sub></div>
+    <a href="#cta" class="nav-cta">Diagnóstico gratuito →</a>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+<section class="hero">
+  <div class="hero-iso">
+    <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="85" stroke="white" stroke-width="8" stroke-dasharray="470 60" stroke-linecap="round"/>
+      <line x1="40" y1="145" x2="160" y2="55" stroke="white" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="160" cy="55" r="6" fill="white"/>
+    </svg>
+  </div>
+  <div class="container">
+    <div class="hero-tag">Sistema de control financiero · 7 días</div>
+    <h1 class="fade-up">
+      <strong>Deja de adivinar<br>qué queda a final de mes.</strong><br>
+      <em>Empieza a saberlo.</em>
+    </h1>
+    <p class="hero-sub fade-up d1">
+      Sistema de Control Financiero en 7 días para freelancers y microagencias.<br>
+      <strong>Margen por cliente. Sueldo definido. Previsión real.</strong>
+    </p>
+    <div class="cta-group fade-up d2">
+      <a href="#cta" class="btn-primary">Solicitar diagnóstico financiero gratuito →</a>
+      <a href="#como-funciona" class="btn-ghost">Ver cómo funciona</a>
+    </div>
+    <p class="cta-note fade-up d2">Sin coste. Sin compromiso. Sesión de 30 minutos.</p>
+    <div class="hero-stats fade-up d3">
+      <div class="stat">
+        <span class="stat-n">7<span>d</span></span>
+        <span class="stat-l">Implementación completa</span>
+      </div>
+      <div class="stat">
+        <span class="stat-n">5</span>
+        <span class="stat-l">Pilares del sistema</span>
+      </div>
+      <div class="stat">
+        <span class="stat-n">2–15k<span>€</span></span>
+        <span class="stat-l">Rango de facturación objetivo</span>
+      </div>
+      <div class="stat">
+        <span class="stat-n">3<span>m</span></span>
+        <span class="stat-l">Previsión de caja incluida</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust">
+  <div class="container">
+    <div class="trust-item">Marketing Digital</div>
+    <div class="trust-item">Diseño &amp; UX</div>
+    <div class="trust-item">Desarrollo Web</div>
+    <div class="trust-item">Paid Media</div>
+    <div class="trust-item">Copywriting</div>
+    <div class="trust-item">Community Management</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ PROBLEMA ═══════════════════════════════ -->
+<section id="problema">
+  <div class="container">
+    <div class="section-header">
+      <div class="label">El problema</div>
+      <h2>Facturas bien.<br><em>Pero el dinero no cuadra.</em></h2>
+      <p class="section-desc">Estos patrones aparecen constantemente en negocios de servicios que funcionan. Si reconoces dos o más, el problema no es de ventas. Es de sistema.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="prob-card fade-up">
+        <span class="prob-num">01</span>
+        <h3>El dinero entra y desaparece</h3>
+        <p>Facturas 8.000€ y a final de mes apenas queda rastro. Sin una estructura de distribución, cada mes es una caja negra.</p>
+      </div>
+      <div class="prob-card fade-up d1">
+        <span class="prob-num">02</span>
+        <h3>No sabes cuánto puedes pagarte</h3>
+        <p>Te pones un sueldo por intuición. No sabes si ese número te está descapitalizando o si podrías pagarte más.</p>
+      </div>
+      <div class="prob-card fade-up d2">
+        <span class="prob-num">03</span>
+        <h3>No conoces tu margen real por cliente</h3>
+        <p>El cliente con más volumen puede ser el menos rentable. Sin medir el coste real de cada proyecto, las decisiones comerciales son ciegas.</p>
+      </div>
+      <div class="prob-card fade-up">
+        <span class="prob-num">04</span>
+        <h3>Los meses buenos tapan los malos</h3>
+        <p>Un mes excepcional crea ilusión de estabilidad. El siguiente mes flojo genera ansiedad. Sin previsión, siempre vas reactivo.</p>
+      </div>
+      <div class="prob-card fade-up d1">
+        <span class="prob-num">05</span>
+        <h3>Mezclas finanzas personales y empresa</h3>
+        <p>Todo es "tu dinero" hasta que llegan los impuestos. Esa mezcla tiene un coste invisible que se paga más tarde.</p>
+      </div>
+      <div class="prob-card fade-up d2">
+        <span class="prob-num">06</span>
+        <h3>La incertidumbre consume energía</h3>
+        <p>El estrés no viene de facturar poco. Viene de no saber si lo que facturas es suficiente. Esa carga tiene un coste real en rendimiento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SOLUCIÓN ═══════════════════════════════ -->
+<section id="solucion" class="alt">
+  <div class="container">
+    <div class="solution-cols">
+      <div class="solution-left">
+        <div class="label">La solución</div>
+        <h2>Sistema Margen360.<br><strong>Implementado en 7 días.</strong></h2>
+        <p class="section-desc">No es asesoría contable. No es consultoría genérica. Es un sistema financiero operativo, adaptado a tu estructura real, instalado y funcionando en una semana.</p>
+        <div class="solution-quote">
+          <p>Si no conoces tu margen, no tienes un negocio. Tienes ingresos.</p>
+          <cite>Creencia central · Margen360</cite>
+        </div>
+      </div>
+      <div class="solution-right fade-up">
+        <div class="tag-inline">Por qué es diferente</div>
+        <ul class="diff-list">
+          <li>Trabaja con tus números reales, no con plantillas estándar</li>
+          <li>Resultado en 7 días, no en meses de reuniones semanales</li>
+          <li>Orientado a gestión operativa, no a cumplimiento fiscal</li>
+          <li>El sistema lo mantienes tú de forma autónoma</li>
+          <li>Sin dependencia de soporte continuo</li>
+          <li>Complementario a tu asesoría contable existente</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ PILARES ═══════════════════════════════ -->
+<section id="pilares">
+  <div class="container">
+    <div class="section-header center fade-up">
+      <div class="label">Los 5 pilares</div>
+      <h2>Un sistema completo.<br><em>Sin ángulo ciego.</em></h2>
+      <p class="section-desc">Cada pilar resuelve una capa del caos financiero. Juntos forman el círculo cerrado: control total, beneficio real.</p>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar fade-up">
+        <span class="pillar-n">01</span>
+        <div class="pillar-icon">📊</div>
+        <h3>Control de ingresos y gastos</h3>
+        <p>Estructura clara de lo que entra, lo que sale y cuándo. Eliminamos la contabilidad mental y ponemos datos verificables en su lugar.</p>
+      </div>
+      <div class="pillar fade-up d1">
+        <span class="pillar-n">02</span>
+        <div class="pillar-icon">🎯</div>
+        <h3>Margen real por cliente</h3>
+        <p>Metodología para conocer la rentabilidad de cada proyecto. Saber cuánto ganas por hora invertida cambia completamente tus decisiones comerciales.</p>
+      </div>
+      <div class="pillar fade-up d2">
+        <span class="pillar-n">03</span>
+        <div class="pillar-icon">🔄</div>
+        <h3>Distribución automática del dinero</h3>
+        <p>Protocolo de asignación: operaciones, sueldo, impuestos, reserva e inversión. Cada euro que entra tiene un destino definido antes de gastarse.</p>
+      </div>
+      <div class="pillar fade-up">
+        <span class="pillar-n">04</span>
+        <div class="pillar-icon">💼</div>
+        <h3>Sueldo del fundador</h3>
+        <p>Cálculo sostenible y revisable basado en tus números reales. Con criterios claros, no por intuición ni por lo que sobra.</p>
+      </div>
+      <div class="pillar fade-up d1">
+        <span class="pillar-n">05</span>
+        <div class="pillar-icon">🔭</div>
+        <h3>Previsión de caja a 3 meses</h3>
+        <p>Modelo de proyección adaptado a la variabilidad del negocio freelance. Anticipas escenarios con tiempo suficiente para actuar, no para reaccionar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ CÓMO FUNCIONA ═══════════════════════════════ -->
+<section id="como-funciona" class="dark">
+  <div class="container">
+    <div class="section-header center fade-up">
+      <div class="label" style="color:rgba(255,255,255,0.3)">El proceso</div>
+      <h2 style="color:var(--white)">4 fases.<br><strong style="color:var(--white)">7 días.</strong> Sistema funcionando.</h2>
+      <p class="section-desc" style="max-width:480px; margin:0 auto">Sin procesos interminables. Sin reuniones semanales. Implementación concreta, acotada y orientada a resultados.</p>
+    </div>
+    <div class="steps">
+      <div class="step fade-up">
+        <span class="step-day">Día 1–2</span>
+        <span class="step-num">01</span>
+        <h3>Diagnóstico</h3>
+        <p>Analizamos la situación financiera real. Identificamos los tres problemas más urgentes y establecemos la base del sistema.</p>
+      </div>
+      <div class="step fade-up d1">
+        <span class="step-day">Día 2–4</span>
+        <span class="step-num">02</span>
+        <h3>Diseño del sistema</h3>
+        <p>Construimos la arquitectura financiera adaptada a tu modelo de ingresos, tipo de clientes y estructura de costes real.</p>
+      </div>
+      <div class="step fade-up d2">
+        <span class="step-day">Día 4–6</span>
+        <span class="step-num">03</span>
+        <h3>Implementación</h3>
+        <p>Instalamos el sistema en herramientas que ya usas o que son fáciles de mantener. El objetivo es funcionalidad, no sofisticación.</p>
+      </div>
+      <div class="step fade-up d3">
+        <span class="step-day">Día 7</span>
+        <span class="step-num">04</span>
+        <h3>Ajuste final</h3>
+        <p>Revisión con datos reales, ajustes finales y protocolo de mantenimiento para operar de forma autónoma sin soporte continuo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ RESULTADOS ═══════════════════════════════ -->
+<section id="resultados" class="alt">
+  <div class="container">
+    <div class="section-header center fade-up">
+      <div class="label">Resultados esperables</div>
+      <h2>Lo que suele cambiar.<br><em>Sin cifras inventadas.</em></h2>
+      <p class="section-desc">Estos son los cambios habituales tras implementar el sistema. Se presentan sin casos extremos ni porcentajes imposibles.</p>
+    </div>
+    <div class="results-grid">
+      <div class="result-card fade-up">
+        <span class="result-icon">🎯</span>
+        <h3>Sabes exactamente cuánto ganas</h3>
+        <p>No cuánto facturas. Cuánto queda después de todos los costes. Esa diferencia lo cambia todo en la toma de decisiones.</p>
+      </div>
+      <div class="result-card fade-up d1">
+        <span class="result-icon">📈</span>
+        <h3>Identificas los clientes que no merecen la pena</h3>
+        <p>Con el margen por proyecto visible, es fácil ver qué relaciones comerciales están por debajo de tu umbral de rentabilidad.</p>
+      </div>
+      <div class="result-card fade-up d2">
+        <span class="result-icon">💼</span>
+        <h3>Tu sueldo deja de ser una decisión emocional</h3>
+        <p>Tienes un criterio sostenible para pagarte cada mes. Sin culpa y sin riesgo de descapitalización.</p>
+      </div>
+      <div class="result-card fade-up">
+        <span class="result-icon">🛡️</span>
+        <h3>Construyes reserva de forma sistemática</h3>
+        <p>La distribución automática garantiza que una parte del dinero va a reserva operativa antes de gastar. Sin depender de disciplina.</p>
+      </div>
+      <div class="result-card fade-up d1">
+        <span class="result-icon">🔭</span>
+        <h3>Anticipas los meses difíciles</h3>
+        <p>La previsión a 3 meses te avisa cuando el pipeline no es suficiente. Tiempo para actuar, no para reaccionar.</p>
+      </div>
+      <div class="result-card fade-up d2">
+        <span class="result-icon">🧠</span>
+        <h3>Tomas decisiones con datos</h3>
+        <p>Subir precios, contratar, dejar un cliente: con el sistema activo, cada decisión tiene un punto de referencia financiero real.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ TESTIMONIOS ═══════════════════════════════ -->
+<section id="testimonios">
+  <div class="container">
+    <div class="section-header center fade-up">
+      <div class="label">Resultados reales</div>
+      <h2>Lo que dicen quienes<br><em>ya tienen el sistema.</em></h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi fade-up">
+        <span class="testi-quote">"</span>
+        <p>Llevaba dos años facturando entre 5.000€ y 9.000€ sin entender por qué no acumulaba. En la segunda semana ya tenía claro por primera vez cuánto podía pagarme.</p>
+        <div class="testi-who">
+          <div class="testi-av">MR</div>
+          <div>
+            <div class="testi-name">María R.</div>
+            <div class="testi-role">Freelance Paid Media · Madrid</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi fade-up d1">
+        <span class="testi-quote">"</span>
+        <p>Descubrimos que uno de nuestros clientes con más volumen era el menos rentable. Con esa sola información, cambió toda nuestra estrategia comercial.</p>
+        <div class="testi-who">
+          <div class="testi-av">JP</div>
+          <div>
+            <div class="testi-name">Jordi P.</div>
+            <div class="testi-role">Microagencia de diseño · Barcelona</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi fade-up d2">
+        <span class="testi-quote">"</span>
+        <p>Lo más valioso fue la claridad mental. Antes dedicaba energía a preocuparme sin poder hacer nada concreto. Ahora los números son una herramienta, no una amenaza.</p>
+        <div class="testi-who">
+          <div class="testi-av">AC</div>
+          <div>
+            <div class="testi-name">Ana C.</div>
+            <div class="testi-role">Copywriter · Valencia</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ PARA QUIÉN ═══════════════════════════════ -->
+<section id="para-quien" class="alt">
+  <div class="container">
+    <div class="section-header center fade-up">
+      <div class="label">Criterios de encaje</div>
+      <h2>Para quién está diseñado.<br><strong>Y para quién no.</strong></h2>
+      <p class="section-desc">Este sistema tiene un perfil de cliente muy concreto. Si no hay encaje, no tiene sentido avanzar.</p>
+    </div>
+    <div class="forwhom">
+      <div class="forwhom-col">
+        <div class="forwhom-head">✓ &nbsp; Es para ti si...</div>
+        <ul class="forwhom-list">
+          <li>Facturas entre 2.000€ y 15.000€/mes de forma regular</li>
+          <li>Eres freelance o microagencia de 1 a 5 personas</li>
+          <li>Tu negocio lleva al menos 6 meses en funcionamiento</li>
+          <li>Buscas claridad financiera, no más volumen de ventas</li>
+          <li>Estás dispuesto a implicarte en el proceso de implementación</li>
+          <li>Quieres un sistema operativo, no una sesión de consejo genérico</li>
+        </ul>
+      </div>
+      <div class="forwhom-col no">
+        <div class="forwhom-head">× &nbsp; No es para ti si...</div>
+        <ul class="forwhom-list">
+          <li>Acabas de empezar y todavía no tienes clientes recurrentes</li>
+          <li>Buscas un gestor fiscal o asesor contable</li>
+          <li>No tienes tiempo ni intención de implicarte en el proceso</li>
+          <li>Esperas que resuelva un problema de captación de clientes</li>
+          <li>Tu empresa tiene más de 10 empleados o estructura corporativa</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ CTA FINAL ═══════════════════════════════ -->
+<section class="cta-section" id="cta">
+  <div class="container">
+    <div class="label">Siguiente paso</div>
+    <h2 class="fade-up">Empieza con un diagnóstico<br>financiero gratuito.</h2>
+    <p class="section-desc fade-up d1">En 30 minutos analizamos tu situación actual, identificamos tus tres problemas financieros más urgentes y valoramos si el sistema es el paso correcto para tu negocio.</p>
+    <a href="mailto:hola@margen360.es?subject=Diagnóstico%20financiero%20gratuito" class="btn-white fade-up d2">Reservar diagnóstico gratuito →</a>
+    <p class="cta-micro fade-up d3">Sin compromiso. Si no hay encaje o no es el momento, te lo decimos directamente.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ FAQ ═══════════════════════════════ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-header center fade-up">
+      <div class="label">FAQ</div>
+      <h2>Preguntas frecuentes</h2>
+    </div>
+    <div class="faq-wrap">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ¿Necesito facturar mucho para que tenga sentido?
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-a">No. El sistema está diseñado específicamente para negocios entre 2.000€ y 15.000€/mes. Implementarlo antes de llegar a facturaciones más altas es precisamente lo que permite crecer sin generar más caos. La facturación mínima recomendada es de 2.000€/mes de forma regular.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ¿Esto sustituye a mi asesor contable o gestor fiscal?
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-a">No. Margen360 trabaja en una capa diferente: la gestión operativa del dinero dentro de tu negocio. No se ocupa de declaraciones, cierres contables ni obligaciones fiscales. Es completamente compatible con cualquier asesoría que ya tengas.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ¿Cuánto tiempo tengo que dedicarle?
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-a">La implementación implica sesiones de trabajo de 60 a 90 minutos repartidas en 7 días. Una vez en marcha, el mantenimiento habitual es de 15 a 30 minutos semanales. No requiere trabajo diario ni revisiones constantes.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ¿Es una plantilla estándar o un sistema personalizado?
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-a">La metodología es estructurada, pero la implementación es completamente personalizada. Cada sistema se construye sobre tus números reales, tu modelo de ingresos y tu estructura de costes concreta. No hay plantillas genéricas.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ¿Qué herramientas necesito tener?
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-a">El sistema se implementa en herramientas accesibles que puedas mantener de forma autónoma: hojas de cálculo bien configuradas u otras similares que ya uses. El objetivo es funcionalidad y sostenibilidad, no complejidad técnica.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ¿Cuánto cuesta el servicio?
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-a">El diagnóstico inicial es gratuito y sin compromiso. Durante esa sesión evaluamos si hay encaje y si el sistema es el paso adecuado para tu negocio en este momento. Si hay encaje, te presentamos la propuesta con el coste exacto del servicio.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-logo">Margen<span>360</span></div>
+    <div class="footer-tagline">Control total. Beneficio real.</div>
+    <p style="font-size:0.75rem">© 2025 Margen360 · Sistema de Control Financiero para Freelancers y Microagencias</p>
+  </div>
+</footer>
+
+<script>
+  function toggleFaq(btn) {
+    btn.parentElement.classList.toggle('open');
+  }
+
+  // Intersection observer for fade-up
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+
+  // Mark initial viewport elements immediately
+  document.querySelectorAll('.fade-up').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight) el.classList.add('vis');
+  });
+</script>
+</body>
+</html>
